@@ -1,0 +1,26 @@
+{
+  "name": "Price Aggregator",
+  "architecture_overview": "One stdlib HTTP service with five concerns: signed webhook intake for webhook apps (app/webhooks.py verifies HMAC-SHA256 over '<timestamp>.<body>' and rejects replays), a provider allowlist read from providers.json that mixes webhook apps with real website apps such as Amazon and Flipkart (app/providers.py; only enabled and connected apps are queried), a live storefront reader that fetches a website app's search page like a browser (one cookie jar per request, optional per-app cookies, and an answer to bot-management interstitials), renders it read-only inside the app behind a sandboxed proxy and extracts prices with a per-app regex (app/webapp.py), a lock-guarded in-memory store for catalogues, sessions and orders (app/store.py), and a single-page storefront where one search fans out concurrently across every connected app - webhook catalogue and live site alike - and ranks all offers together (app/server.py, app/views.py).",
+  "mvp_scope": [
+    "Receive signed price snapshots from allowed apps over webhooks",
+    "Add real website apps (Amazon, Flipkart) to the allowlist and render their live pages inside the app",
+    "Enforce a configured allowlist and reject any app or sender that is not on it",
+    "Sign in, then connect the apps this user is allowed to search",
+    "Search one item globally and concurrently across every connected app - webhook catalogue and live websites at the same time - ranked cheapest first",
+    "Place an order with a webhook app and track its status as that app pushes order events"
+  ],
+  "environment_variables_required": [
+    "HOST",
+    "PORT",
+    "PROVIDERS_CONFIG",
+    "ZIPDASH_WEBHOOK_SECRET",
+    "QUICKCART_WEBHOOK_SECRET",
+    "ALLOW_PRIVATE_HOSTS"
+  ],
+  "commands": {
+    "install": "",
+    "build": "python -m compileall -q app",
+    "start": "python -m app.server --host {host} --port {port}",
+    "test": "python -m unittest discover -s tests -t . -v"
+  }
+}

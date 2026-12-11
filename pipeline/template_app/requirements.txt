@@ -1,0 +1,2 @@
+# __PROJECT_NAME__ has no third-party runtime dependencies.
+# Add packages here (one per line) when the service grows.
