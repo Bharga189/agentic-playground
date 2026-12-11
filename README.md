@@ -7,6 +7,30 @@ real loops back to the previous stage when something fails.
 Built from [`multi_agent_idea_development_system_prompts.md`](multi_agent_idea_development_system_prompts.md).
 Pure Python standard library: no framework install required to run it.
 
+## Setup from a fresh clone
+
+Python 3.10 or newer is required; there are no third-party packages to install.
+On systems where the interpreter is only exposed as `python3`, use that instead
+of `python` in the commands below.
+
+```bash
+# 1. get the code
+git clone https://github.com/Bharga189/agentic-playground.git
+cd agentic-playground
+
+# 2. optional virtualenv (only isolates your environment; nothing gets pip-installed)
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+
+# 3. verify the checkout
+python -m unittest discover -s tests -t . -v
+```
+
+Step 3 needs no API key or network: the default `mock` backend runs the whole
+pipeline offline. To use a live model instead, `cp .env.example .env` and fill in
+`OPENAI_API_KEY` (see [Configuration](#configuration)). Run output is written to
+`runs/`, which is git-ignored, so every fresh clone starts clean.
+
 ## Quick start
 
 ```bash
